@@ -1108,6 +1108,27 @@ export const pl: TranslationStructure = {
         friendAcceptedGeneric: 'Zaproszenie do znajomych zaakceptowane',
     },
 
+    settingsCustomProvider: {
+        // Konfiguracja niestandardowego dostawcy (zgodnego z OpenAI lub Anthropic)
+        title: 'Niestandardowy dostawca',
+        description: 'Użyj własnego punktu końcowego API zamiast logowania do Claude. Klucz API jest przechowywany tylko na tym urządzeniu.',
+        configuration: 'Punkt końcowy',
+        status: 'Status',
+        statusEnabled: ({ model }: { model: string }) => `Aktywny — ${model}`,
+        statusDisabled: 'Nie skonfigurowano',
+        compatibility: 'Zgodność',
+        compatibilityOpenAI: 'OpenAI',
+        compatibilityAnthropic: 'Anthropic',
+        compatibilityHintOpenAI: 'Używa OPENAI_BASE_URL / OPENAI_API_KEY / OPENAI_MODEL dla punktów końcowych zgodnych z OpenAI.',
+        compatibilityHintAnthropic: 'Używa ANTHROPIC_BASE_URL / ANTHROPIC_AUTH_TOKEN / ANTHROPIC_MODEL dla punktów końcowych zgodnych z Anthropic.',
+        baseUrl: 'Adres URL bazowy',
+        apiKey: 'Klucz API',
+        model: 'Model',
+        usageTitle: 'Jak to działa',
+        usageDescription: 'Nowe sesje są uruchamiane z Twoim adresem URL bazowym, kluczem API i modelem, wstrzykiwanymi jako zmienne środowiskowe dostawcy (patrz tryb zgodności). Pozostaw dowolne pole puste, aby użyć domyślnego logowania do Claude.',
+        howItWorks: 'Dotyczy nowych sesji agenta uruchamianych z tego urządzenia.',
+    },
+
 } as const;
 
 export type TranslationsPl = typeof pl;

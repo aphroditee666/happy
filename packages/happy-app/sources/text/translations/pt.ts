@@ -1075,7 +1075,28 @@ export const pt: TranslationStructure = {
         friendRequestGeneric: 'Novo pedido de amizade',
         friendAccepted: ({ name }: { name: string }) => `Agora você é amigo de ${name}`,
         friendAcceptedGeneric: 'Pedido de amizade aceito',
-    }
+    },
+
+    settingsCustomProvider: {
+        // Configuração de provedor personalizado (compatível com OpenAI ou Anthropic)
+        title: 'Provedor personalizado',
+        description: 'Use seu próprio endpoint de API em vez de um login Claude. A chave de API é armazenada apenas neste dispositivo.',
+        configuration: 'Endpoint',
+        status: 'Status',
+        statusEnabled: ({ model }: { model: string }) => `Ativo — ${model}`,
+        statusDisabled: 'Não configurado',
+        compatibility: 'Compatibilidade',
+        compatibilityOpenAI: 'OpenAI',
+        compatibilityAnthropic: 'Anthropic',
+        compatibilityHintOpenAI: 'Usa OPENAI_BASE_URL / OPENAI_API_KEY / OPENAI_MODEL para endpoints compatíveis com OpenAI.',
+        compatibilityHintAnthropic: 'Usa ANTHROPIC_BASE_URL / ANTHROPIC_AUTH_TOKEN / ANTHROPIC_MODEL para endpoints compatíveis com Anthropic.',
+        baseUrl: 'URL base',
+        apiKey: 'Chave de API',
+        model: 'Modelo',
+        usageTitle: 'Como funciona',
+        usageDescription: 'Novas sessões são iniciadas com sua URL base, chave de API e modelo, injetados como variáveis de ambiente do provedor (veja o modo de compatibilidade). Deixe qualquer campo vazio para usar o login Claude padrão.',
+        howItWorks: 'Aplica-se a novas sessões de agente iniciadas a partir deste dispositivo.',
+    },
 } as const;
 
 export type TranslationsPt = typeof pt;

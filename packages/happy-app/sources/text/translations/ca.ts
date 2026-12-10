@@ -1076,7 +1076,28 @@ export const ca: TranslationStructure = {
         friendRequestGeneric: 'Nova sol·licitud d\'amistat',
         friendAccepted: ({ name }: { name: string }) => `Ara ets amic de ${name}`,
         friendAcceptedGeneric: 'Sol·licitud d\'amistat acceptada',
-    }
+    },
+
+    settingsCustomProvider: {
+        // Configuració de proveïdor personalitzat (compatible amb OpenAI o Anthropic)
+        title: 'Proveïdor personalitzat',
+        description: 'Utilitza el teu propi endpoint API en lloc d\'un inici de sessió de Claude. La clau API només s\'emmagatzema en aquest dispositiu.',
+        configuration: 'Endpoint',
+        status: 'Estat',
+        statusEnabled: ({ model }: { model: string }) => `Actiu — ${model}`,
+        statusDisabled: 'No configurat',
+        compatibility: 'Compatibilitat',
+        compatibilityOpenAI: 'OpenAI',
+        compatibilityAnthropic: 'Anthropic',
+        compatibilityHintOpenAI: 'Utilitza OPENAI_BASE_URL / OPENAI_API_KEY / OPENAI_MODEL per a endpoints compatibles amb OpenAI.',
+        compatibilityHintAnthropic: 'Utilitza ANTHROPIC_BASE_URL / ANTHROPIC_AUTH_TOKEN / ANTHROPIC_MODEL per a endpoints compatibles amb Anthropic.',
+        baseUrl: 'URL base',
+        apiKey: 'Clau API',
+        model: 'Model',
+        usageTitle: 'Com funciona',
+        usageDescription: 'Les sessions noves s\'inicien amb la teva URL base, clau API i model, injectats com a variables d\'entorn del proveïdor (vegeu el mode de compatibilitat). Deixa qualsevol camp buit per utilitzar l\'inici de sessió de Claude predeterminat.',
+        howItWorks: 'S\'aplica a les sessions noves d\'agent iniciades des d\'aquest dispositiu.',
+    },
 } as const;
 
 export type TranslationsCa = typeof ca;

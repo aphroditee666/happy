@@ -1093,6 +1093,27 @@ export const en: TranslationStructure = {
         friendAcceptedGeneric: 'Friend request accepted',
     },
 
+    settingsCustomProvider: {
+        // Custom provider configuration (OpenAI-compatible or Anthropic-compatible)
+        title: 'Custom Provider',
+        description: 'Use your own API endpoint instead of a Claude login. The API key is stored only on this device.',
+        configuration: 'Endpoint',
+        status: 'Status',
+        statusEnabled: ({ model }: { model: string }) => `Active — ${model}`,
+        statusDisabled: 'Not configured',
+        compatibility: 'Compatibility',
+        compatibilityOpenAI: 'OpenAI',
+        compatibilityAnthropic: 'Anthropic',
+        compatibilityHintOpenAI: 'Uses OPENAI_BASE_URL / OPENAI_API_KEY / OPENAI_MODEL for OpenAI-compatible endpoints.',
+        compatibilityHintAnthropic: 'Uses ANTHROPIC_BASE_URL / ANTHROPIC_AUTH_TOKEN / ANTHROPIC_MODEL for Anthropic-compatible endpoints.',
+        baseUrl: 'Base URL',
+        apiKey: 'API Key',
+        model: 'Model',
+        usageTitle: 'How it works',
+        usageDescription: 'New sessions are started with your base URL, API key and model, injected as provider environment variables (see Compatibility mode). Leave any field empty to use the default Claude login.',
+        howItWorks: 'Applies to new agent sessions started from this device.',
+    },
+
 } as const;
 
 export type TranslationsEn = typeof en;

@@ -1078,5 +1078,26 @@ export const ja: TranslationStructure = {
         friendRequestGeneric: '新しい友達リクエスト',
         friendAccepted: ({ name }: { name: string }) => `${name}さんと友達になりました`,
         friendAcceptedGeneric: '友達リクエストが承認されました',
-    }
+    },
+
+    settingsCustomProvider: {
+        // カスタムプロバイダー設定(OpenAI 互換または Anthropic 互換)
+        title: 'カスタムプロバイダー',
+        description: 'Claude ログインの代わりに独自の API エンドポイントを使用します。API キーはこのデバイスにのみ保存されます。',
+        configuration: 'エンドポイント',
+        status: 'ステータス',
+        statusEnabled: ({ model }: { model: string }) => `有効 — ${model}`,
+        statusDisabled: '未設定',
+        compatibility: '互換モード',
+        compatibilityOpenAI: 'OpenAI',
+        compatibilityAnthropic: 'Anthropic',
+        compatibilityHintOpenAI: 'OpenAI 互換エンドポイントには OPENAI_BASE_URL / OPENAI_API_KEY / OPENAI_MODEL を使用します。',
+        compatibilityHintAnthropic: 'Anthropic 互換エンドポイントには ANTHROPIC_BASE_URL / ANTHROPIC_AUTH_TOKEN / ANTHROPIC_MODEL を使用します。',
+        baseUrl: 'Base URL',
+        apiKey: 'API キー',
+        model: 'モデル',
+        usageTitle: '仕組み',
+        usageDescription: '新しいセッションは、設定したベース URL、API キー、モデルをプロバイダー環境変数として注入して開始されます（互換モードを参照）。フィールドを空にすると既定の Claude ログインを使用します。',
+        howItWorks: 'このデバイスから開始される新しいエージェントセッションに適用されます。',
+    },
 } as const;

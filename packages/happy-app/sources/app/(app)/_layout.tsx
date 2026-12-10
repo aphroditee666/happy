@@ -388,6 +388,14 @@ export default function RootLayout() {
                 }}
             />
             <Stack.Screen
+                name="settings/provider"
+                options={{
+                    headerShown: true,
+                    headerTitle: t('settingsCustomProvider.title'),
+                    headerBackTitle: t('common.back'),
+                }}
+            />
+            <Stack.Screen
                 name="new/index"
                 options={{
                     headerTitle: t('newSession.title'),

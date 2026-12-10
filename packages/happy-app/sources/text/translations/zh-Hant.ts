@@ -1077,4 +1077,25 @@ export const zhHant: TranslationStructure = {
         friendAccepted: ({ name }: { name: string }) => `您現在與 ${name} 成為了好友`,
         friendAcceptedGeneric: '好友請求已接受',
     },
+
+    settingsCustomProvider: {
+        // 自訂 provider 配置(OpenAI 相容或 Anthropic 相容)
+        title: '自訂 Provider',
+        description: '使用你自己的 API 端點，無需 Claude 帳號登入。API Key 僅儲存在本裝置上。',
+        configuration: '端點配置',
+        status: '狀態',
+        statusEnabled: ({ model }: { model: string }) => `已啟用 — ${model}`,
+        statusDisabled: '未配置',
+        compatibility: '相容模式',
+        compatibilityOpenAI: 'OpenAI',
+        compatibilityAnthropic: 'Anthropic',
+        compatibilityHintOpenAI: '使用 OPENAI_BASE_URL / OPENAI_API_KEY / OPENAI_MODEL 連接 OpenAI 相容端點。',
+        compatibilityHintAnthropic: '使用 ANTHROPIC_BASE_URL / ANTHROPIC_AUTH_TOKEN / ANTHROPIC_MODEL 連接 Anthropic 相容端點。',
+        baseUrl: 'Base URL',
+        apiKey: 'API Key',
+        model: '模型',
+        usageTitle: '運作原理',
+        usageDescription: '新建工作階段時會使用你配置的 base URL、API Key 和模型，作為 provider 環境變數注入（見相容模式）。留空任一欄位則使用預設的 Claude 登入。',
+        howItWorks: '僅對從此裝置啟動的新 agent 工作階段生效。',
+    },
 } as const;

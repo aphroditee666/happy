@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { useAllMachines, useSessions, useSetting } from '@/sync/storage';
+import { useAllMachines, useSessions, useSetting, useLocalSetting } from '@/sync/storage';
 import { getCodeAgentDefaults, resolveAgentDefaultConfig } from '@/sync/agentDefaults';
 import {
     machineSpawnNewSession,
@@ -100,6 +100,7 @@ export function useStartSessionFromDraft() {
     const machines = useAllMachines({ includeOffline: true });
     const sessions = useSessions();
     const defaultOverrides = useSetting('agentDefaultOverrides');
+    const customProvider = useLocalSetting('customProvider');
     const navigateToSession = useNavigateToSession();
     // The composer stays on screen for the whole flow, so what it is waiting on
     // is state rather than a bare boolean: creating a worktree, asking the
@@ -336,6 +337,33 @@ export function useStartSessionFromDraft() {
             }
 
             const spawn = async (approvedNewDirectoryCreation = false): Promise<string | null> => {
+                // Custom provider (BYO endpoint): when baseUrl, apiKey and
+                // model are all configured, hand them to the spawned agent
+                // process via provider environment variables so it talks to
+                // the user's own endpoint instead of a Claude login. Which
+                // variables are injected depends on the compatibility mode:
+                //  - "openai"    → OPENAI_BASE_URL / OPENAI_API_KEY / OPENAI_MODEL
+                //  - "anthropic" → ANTHROPIC_BASE_URL / ANTHROPIC_AUTH_TOKEN / ANTHROPIC_MODEL
+                const providerConfigured = Boolean(
+                    customProvider
+                    && customProvider.compatibility
+                    && customProvider.baseUrl.trim()
+                    && customProvider.apiKey.trim()
+                    && customProvider.model.trim()
+                );
+                const providerEnvVars: Record<string, string> = providerConfigured
+                    ? customProvider!.compatibility === 'openai'
+                        ? {
+                            OPENAI_BASE_URL: customProvider!.baseUrl.trim(),
+                            OPENAI_API_KEY: customProvider!.apiKey.trim(),
+                            OPENAI_MODEL: customProvider!.model.trim(),
+                        }
+                        : {
+                            ANTHROPIC_BASE_URL: customProvider!.baseUrl.trim(),
+                            ANTHROPIC_AUTH_TOKEN: customProvider!.apiKey.trim(),
+                            ANTHROPIC_MODEL: customProvider!.model.trim(),
+                        }
+                    : {};
                 const spawnOptions = rigCreation
                     ? {
                         machineId: machine.id,
@@ -361,6 +389,7 @@ export function useStartSessionFromDraft() {
                             : undefined,
                         modelMode: model.key !== 'default' ? model.key : undefined,
                         effortLevel: effort?.key,
+                        ...(providerConfigured ? { environmentVariables: providerEnvVars } : {}),
                     };
                 let result = await machineSpawnNewSession(spawnOptions);
                 let pendingResults = 0;
@@ -474,7 +503,7 @@ export function useStartSessionFromDraft() {
                 if (isMountedRef.current) setPhase(null);
             }
         }
-    }, [defaultOverrides, machines, navigateToSession, sessions]);
+    }, [defaultOverrides, machines, navigateToSession, sessions, customProvider]);
 
     return { isStarting: phase !== null, phase, startSession, cancelStart };
 }

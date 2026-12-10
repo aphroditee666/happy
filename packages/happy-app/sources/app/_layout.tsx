@@ -6,6 +6,9 @@ import * as Fonts from 'expo-font';
 import * as Notifications from 'expo-notifications';
 import { FontAwesome } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { getRandomBytesAsync } from 'expo-crypto';
+import { authGetToken } from '@/auth/authGetToken';
+import { encodeBase64 } from '@/encryption/base64';
 import { AuthCredentials, TokenStorage } from '@/auth/tokenStorage';
 import { AuthProvider } from '@/auth/AuthContext';
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
@@ -253,6 +256,31 @@ export default function RootLayout() {
 
                     if (Platform.OS === 'web' && typeof window !== 'undefined') {
                         window.history.replaceState({}, '', window.location.pathname);
+                    }
+                }
+
+                // No-login mode: when no credentials are present, silently
+                // generate a local secret and exchange it for an anonymous
+                // token so the user lands straight in the app instead of on a
+                // sign-up screen. The token is device-local; the Claude login
+                // (or a custom provider, see settings/provider) decides which
+                // model endpoint sessions actually use.
+                if (!credentials) {
+                    try {
+                        const secret = await getRandomBytesAsync(32);
+                        const token = await authGetToken(secret);
+                        if (token && secret) {
+                            const anonymousCredentials: AuthCredentials = {
+                                token,
+                                secret: encodeBase64(secret, 'base64url'),
+                            };
+                            const saved = await TokenStorage.setCredentials(anonymousCredentials);
+                            if (saved) {
+                                credentials = anonymousCredentials;
+                            }
+                        }
+                    } catch (error) {
+                        console.error('Failed to auto-create anonymous account:', error);
                     }
                 }
 

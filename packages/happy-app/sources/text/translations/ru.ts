@@ -1109,6 +1109,27 @@ export const ru: TranslationStructure = {
         friendAcceptedGeneric: 'Запрос в друзья принят',
     },
 
+    settingsCustomProvider: {
+        // Настройка пользовательского провайдера (совместимого с OpenAI или Anthropic)
+        title: 'Пользовательский провайдер',
+        description: 'Используйте собственный API-эндпоинт вместо входа в Claude. Ключ API хранится только на этом устройстве.',
+        configuration: 'Эндпоинт',
+        status: 'Статус',
+        statusEnabled: ({ model }: { model: string }) => `Активен — ${model}`,
+        statusDisabled: 'Не настроено',
+        compatibility: 'Совместимость',
+        compatibilityOpenAI: 'OpenAI',
+        compatibilityAnthropic: 'Anthropic',
+        compatibilityHintOpenAI: 'Использует OPENAI_BASE_URL / OPENAI_API_KEY / OPENAI_MODEL для эндпоинтов, совместимых с OpenAI.',
+        compatibilityHintAnthropic: 'Использует ANTHROPIC_BASE_URL / ANTHROPIC_AUTH_TOKEN / ANTHROPIC_MODEL для эндпоинтов, совместимых с Anthropic.',
+        baseUrl: 'Базовый URL',
+        apiKey: 'Ключ API',
+        model: 'Модель',
+        usageTitle: 'Как это работает',
+        usageDescription: 'Новые сессии запускаются с вашим базовым URL, ключом API и моделью, введёнными как переменные окружения провайдера (см. режим совместимости). Оставьте любое поле пустым, чтобы использовать стандартный вход в Claude.',
+        howItWorks: 'Применяется к новым сессиям агента, запущенным с этого устройства.',
+    },
+
 } as const;
 
 export type TranslationsRu = typeof ru;

@@ -1077,5 +1077,26 @@ export const zhHans: TranslationStructure = {
         friendRequestGeneric: '新的好友请求',
         friendAccepted: ({ name }: { name: string }) => `您现在与 ${name} 成为了好友`,
         friendAcceptedGeneric: '好友请求已接受',
-    }
+    },
+
+    settingsCustomProvider: {
+        // 自定义 provider 配置(OpenAI 兼容或 Anthropic 兼容)
+        title: '自定义 Provider',
+        description: '使用你自己的 API 端点，无需 Claude 账号登录。API Key 仅存储在本设备上。',
+        configuration: '端点配置',
+        status: '状态',
+        statusEnabled: ({ model }: { model: string }) => `已启用 — ${model}`,
+        statusDisabled: '未配置',
+        compatibility: '兼容模式',
+        compatibilityOpenAI: 'OpenAI',
+        compatibilityAnthropic: 'Anthropic',
+        compatibilityHintOpenAI: '使用 OPENAI_BASE_URL / OPENAI_API_KEY / OPENAI_MODEL 连接 OpenAI 兼容端点。',
+        compatibilityHintAnthropic: '使用 ANTHROPIC_BASE_URL / ANTHROPIC_AUTH_TOKEN / ANTHROPIC_MODEL 连接 Anthropic 兼容端点。',
+        baseUrl: 'Base URL',
+        apiKey: 'API Key',
+        model: '模型',
+        usageTitle: '工作原理',
+        usageDescription: '新建会话时会使用你配置的 base URL、API Key 和模型，作为 provider 环境变量注入（见兼容模式）。留空任一字段则使用默认的 Claude 登录。',
+        howItWorks: '仅对从此设备启动的新 agent 会话生效。',
+    },
 } as const;

@@ -12,7 +12,7 @@ import { Item } from '@/components/Item';
 import { ItemGroup } from '@/components/ItemGroup';
 import { ItemList } from '@/components/ItemList';
 import { useConnectTerminal } from '@/hooks/useConnectTerminal';
-import { useEntitlement, useLocalSettingMutable, useSetting } from '@/sync/storage';
+import { useEntitlement, useLocalSetting, useLocalSettingMutable, useSetting } from '@/sync/storage';
 import { sync } from '@/sync/sync';
 import { isUsingCustomServer } from '@/sync/serverConfig';
 import { trackPaywallButtonClicked, trackWhatsNewClicked } from '@/track';
@@ -22,7 +22,6 @@ import { useUnistyles } from 'react-native-unistyles';
 import { layout } from '@/components/layout';
 import { useHappyAction } from '@/hooks/useHappyAction';
 import { getGitHubOAuthParams, disconnectGitHub } from '@/sync/apiGithub';
-import { disconnectService } from '@/sync/apiServices';
 import { useProfile } from '@/sync/storage';
 import { getDisplayName, getAvatarUrl, getBio } from '@/sync/profile';
 import { Avatar } from '@/components/Avatar';
@@ -91,6 +90,7 @@ export const SettingsView = React.memo(function SettingsView({
     const versionSubtitle = formatBuildSubtitle(getBuildConfig());
     const auth = useAuth();
     const [devModeEnabled, setDevModeEnabled] = useLocalSettingMutable('devModeEnabled');
+    const customProvider = useLocalSetting('customProvider');
     const isPro = __DEV__ || useEntitlement('pro');
     const experiments = useSetting('experiments');
     const isCustomServer = isUsingCustomServer();
@@ -135,7 +135,6 @@ export const SettingsView = React.memo(function SettingsView({
 
     // Connection status
     const isGitHubConnected = !!profile.github;
-    const isAnthropicConnected = profile.connectedServices?.includes('anthropic') || false;
 
     // GitHub connection
     const [connectingGitHub, connectGitHub] = useHappyAction(async () => {
@@ -152,24 +151,6 @@ export const SettingsView = React.memo(function SettingsView({
         );
         if (confirmed) {
             await disconnectGitHub(auth.credentials!);
-        }
-    });
-
-    // Anthropic connection
-    const [connectingAnthropic, connectAnthropic] = useHappyAction(async () => {
-        router.push('/settings/connect/claude');
-    });
-
-    // Anthropic disconnection
-    const [disconnectingAnthropic, handleDisconnectAnthropic] = useHappyAction(async () => {
-        const confirmed = await Modal.confirm(
-            t('modals.disconnectService', { service: 'Claude' }),
-            t('modals.disconnectServiceConfirm', { service: 'Claude' }),
-            { confirmText: t('modals.disconnect'), destructive: true }
-        );
-        if (confirmed) {
-            await disconnectService(auth.credentials!, 'anthropic');
-            await sync.refreshProfile();
         }
     });
 
@@ -272,20 +253,23 @@ export const SettingsView = React.memo(function SettingsView({
 
             <ItemGroup title={t('settings.connectedAccounts')}>
                 <Item
-                    title="Claude Code"
-                    subtitle={isAnthropicConnected
-                        ? t('settingsAccount.statusActive')
-                        : t('settings.connectAccount')
+                    title={t('settingsCustomProvider.title')}
+                    subtitle={customProvider && customProvider.baseUrl.trim() && customProvider.apiKey.trim() && customProvider.model.trim()
+                        ? t('settingsCustomProvider.statusEnabled', { model: customProvider.model.trim() })
+                        : t('settingsCustomProvider.statusDisabled')
                     }
                     icon={
-                        <Image
-                            source={require('@/assets/images/icon-claude.png')}
-                            style={{ width: 29, height: 29 }}
-                            contentFit="contain"
+                        <Ionicons
+                            name={customProvider && customProvider.baseUrl.trim() && customProvider.apiKey.trim() && customProvider.model.trim()
+                                ? 'checkmark-circle'
+                                : 'cloud-offline-outline'}
+                            size={29}
+                            color={customProvider && customProvider.baseUrl.trim() && customProvider.apiKey.trim() && customProvider.model.trim()
+                                ? theme.colors.status.connected
+                                : theme.colors.textSecondary}
                         />
                     }
-                    onPress={isAnthropicConnected ? handleDisconnectAnthropic : connectAnthropic}
-                    loading={connectingAnthropic || disconnectingAnthropic}
+                    onPress={() => router.push('/settings/provider' as any)}
                     showChevron={false}
                 />
                 <Item

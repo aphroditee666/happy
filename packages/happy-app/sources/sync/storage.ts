@@ -426,6 +426,11 @@ function buildSessionListViewData(
 export const storage = create<StorageState>()((set, get) => {
     let { settings, version } = loadSettings();
     let localSettings = loadLocalSettings();
+    // Persist the env-seeded custom provider (e.g. OpenCode defaults from
+    // scripts/provider-defaults.mjs) on first boot so the settings screen
+    // shows and stores the configuration instead of only holding it in the
+    // in-memory defaults. Repeated saves of identical JSON are cheap no-ops.
+    saveLocalSettings(localSettings);
     let purchases = loadPurchases();
     let profile = loadProfile();
     let sessionDrafts = loadSessionDrafts();
